@@ -1,0 +1,58 @@
+{
+  "capabilities_version": "2026-03-16",
+  "definition": "Dívida Técnica Emocional (DTE) é o acúmulo de estresse cognitivo e frustração causado por decisões técnicas mal resolvidas ou pressão contínua sobre o time. A análise foca em padrões do sistema (módulos, processos e fluxo de trabalho), não em indivíduos.",
+  "principles": [
+    "Foco em padrões de time e módulos, não em indivíduos",
+    "Evitar inferência de saúde mental individual",
+    "Minimizar coleta: usar métricas agregadas",
+    "Produzir recomendações técnicas e de processo (engenharia)",
+    "Explicar limitações e evitar causalidade forte sem validação"
+  ],
+  "metrics": {
+    "IFT": {
+      "name": "Índice de Frustração Técnica",
+      "signals": [
+        "reaberturas de tickets",
+        "refatorações repetidas",
+        "comentários extensos em PRs"
+      ]
+    },
+    "ISC": {
+      "name": "Índice de Sobrecarga Cognitiva",
+      "signals": [
+        "tarefas simultâneas",
+        "mudanças frequentes de contexto",
+        "hotfixes emergenciais"
+      ]
+    },
+    "IAA": {
+      "name": "Índice de Atrito Arquitetural",
+      "signals": [
+        "hotspots com churn",
+        "retrabalho constante",
+        "dependências problemáticas"
+      ]
+    },
+    "DTE": {
+      "name": "Dívida Técnica Emocional",
+      "signals": [
+        "pressão contínua",
+        "instabilidade",
+        "retrabalho"
+      ]
+    }
+  },
+  "outputs": {
+    "levels": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "score": "0-100 (heurístico), útil para priorização e tendência",
+    "alerts": "mensagens curtas sobre risco sistêmico",
+    "recommendations": "ações técnicas/processo: refatoração, estabilização de sprint, limites de WIP",
+    "architecture_heatmap": "lista de módulos com score/nível (verde/amarelo/vermelho)",
+    "sprint_simulation": "estimativa de risco de sobrecarga (0-100%) e sugestões",
+    "chronic_urgency": "detecção de cultura de urgência crônica com sinais e resumo"
+  }
+}
